@@ -1,0 +1,21 @@
+# Vivado local build and simulation files
+.Xil/
+*.cache/
+*.gen/
+*.hw/
+*.ip_user_files/
+*.runs/
+*.sim/
+*.jou
+*.log
+*.str
+
+# Generated block design output products
+**/*.srcs/**/hw_handoff/
+**/*.srcs/**/ipshared/
+**/*.srcs/**/sim/
+**/*.srcs/**/synth/
+**/*.srcs/**/*.bxml
+**/*.srcs/**/*.hwdef
+**/*.srcs/**/*.protoinst
+**/*.srcs/**/ip/**/*.xml

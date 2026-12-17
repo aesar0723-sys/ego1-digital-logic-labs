@@ -1,0 +1,162 @@
+{
+  "design": {
+    "design_info": {
+      "boundary_crc": "0x839102F4839102F4",
+      "device": "xc7a35tcsg324-1",
+      "name": "decoder_adder",
+      "synth_flow_mode": "None",
+      "tool_version": "2018.3",
+      "validated": "true"
+    },
+    "design_tree": {
+      "zero": "",
+      "decoder_chip": "",
+      "nand_gates": "",
+      "one": ""
+    },
+    "ports": {
+      "a": {
+        "direction": "I"
+      },
+      "b": {
+        "direction": "I"
+      },
+      "cin": {
+        "direction": "I"
+      },
+      "s": {
+        "direction": "O"
+      },
+      "cout": {
+        "direction": "O"
+      }
+    },
+    "components": {
+      "zero": {
+        "vlnv": "xilinx.com:ip:xlconstant:1.1",
+        "xci_name": "decoder_adder_zero_0",
+        "parameters": {
+          "CONST_VAL": {
+            "value": "0"
+          }
+        }
+      },
+      "decoder_chip": {
+        "vlnv": "xilinx.com:module_ref:ls138:1.0",
+        "xci_name": "decoder_adder_decoder_chip_0",
+        "reference_info": {
+          "ref_type": "hdl",
+          "ref_name": "ls138",
+          "boundary_crc": "0x0"
+        },
+        "ports": {
+          "a2": {
+            "direction": "I"
+          },
+          "a1": {
+            "direction": "I"
+          },
+          "a0": {
+            "direction": "I"
+          },
+          "g1": {
+            "direction": "I"
+          },
+          "g2a_n": {
+            "direction": "I"
+          },
+          "g2b_n": {
+            "direction": "I"
+          },
+          "y_n": {
+            "direction": "O",
+            "left": "7",
+            "right": "0"
+          }
+        }
+      },
+      "nand_gates": {
+        "vlnv": "xilinx.com:module_ref:adder_minterms:1.0",
+        "xci_name": "decoder_adder_nand_gates_0",
+        "reference_info": {
+          "ref_type": "hdl",
+          "ref_name": "adder_minterms",
+          "boundary_crc": "0x0"
+        },
+        "ports": {
+          "y_n": {
+            "direction": "I",
+            "left": "7",
+            "right": "0"
+          },
+          "s": {
+            "direction": "O"
+          },
+          "cout": {
+            "direction": "O"
+          }
+        }
+      },
+      "one": {
+        "vlnv": "xilinx.com:ip:xlconstant:1.1",
+        "xci_name": "decoder_adder_one_0",
+        "parameters": {
+          "CONST_VAL": {
+            "value": "1"
+          }
+        }
+      }
+    },
+    "nets": {
+      "a_1": {
+        "ports": [
+          "a",
+          "decoder_chip/a2"
+        ]
+      },
+      "b_1": {
+        "ports": [
+          "b",
+          "decoder_chip/a1"
+        ]
+      },
+      "cin_1": {
+        "ports": [
+          "cin",
+          "decoder_chip/a0"
+        ]
+      },
+      "one_dout": {
+        "ports": [
+          "one/dout",
+          "decoder_chip/g1"
+        ]
+      },
+      "zero_dout": {
+        "ports": [
+          "zero/dout",
+          "decoder_chip/g2a_n",
+          "decoder_chip/g2b_n"
+        ]
+      },
+      "decoder_chip_y_n": {
+        "ports": [
+          "decoder_chip/y_n",
+          "nand_gates/y_n"
+        ]
+      },
+      "nand_gates_s": {
+        "ports": [
+          "nand_gates/s",
+          "s"
+        ]
+      },
+      "nand_gates_cout": {
+        "ports": [
+          "nand_gates/cout",
+          "cout"
+        ]
+      }
+    }
+  }
+}
